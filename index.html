@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Untuk Kamu 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Gaegu:wght@400;700&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Gaegu,cursive;font-size:1.25rem;line-height:1.7;text-align:center;color:#7a2e4d;overflow-x:hidden;
+ background-color:#fff6f8;background-image:linear-gradient(#f9d5e0 1px,transparent 1px),linear-gradient(90deg,#f9d5e0 1px,transparent 1px);background-size:24px 24px}
+body.gelap{background:#12061f;color:#ffe6f0}
+.hal{display:none;min-height:100vh;min-height:100svh;padding:32px 18px 60px;max-width:480px;margin:auto}
+.hal.aktif{display:block;animation:muncul .8s}
+@keyframes muncul{from{opacity:0}}
+h1,h2{font-family:Caveat,cursive;color:#e8467c;line-height:1.1}
+h1{font-size:3.4rem}
+h2{font-size:2.2rem;margin:36px 0 12px}
+.mengetik::after{content:'|';margin-left:2px;animation:kedip .6s infinite}
+@keyframes kedip{50%{opacity:0}}
+
+/* hiasan coretan */
+.hias{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+.hias span{position:absolute;animation:melayang 4s ease-in-out infinite}
+body.gelap .hias{display:none}
+@keyframes melayang{50%{transform:translateY(-18px) rotate(14deg)}}
+
+.kartu{position:relative;background:#fff;text-align:left;padding:28px 20px 20px;margin:18px 0;transform:rotate(1.5deg);box-shadow:2px 4px 10px #b3516f33}
+.kartu::before,figure::before{content:'';position:absolute;top:-10px;left:50%;width:74px;height:22px;margin-left:-37px;background:#f7a8c099;transform:rotate(-3deg)}
+
+/* halaman 1 */
+#hal1 h1{margin:56px 0 24px;transform:rotate(-4deg)}
+#jari{width:104px;height:104px;border-radius:50%;border:0;cursor:pointer;margin-top:8px;
+ background:conic-gradient(#e8467c var(--p,0%),#fff 0);display:inline-grid;place-items:center;
+ touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#jari svg{width:88px;height:88px;padding:16px;background:#fff;border-radius:50%;fill:none;stroke:#e8467c;stroke-width:3;stroke-linecap:round;pointer-events:none}
+#animasi{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .6s;
+ background-color:#fff6f8;background-image:linear-gradient(#f9d5e0 1px,transparent 1px),linear-gradient(90deg,#f9d5e0 1px,transparent 1px);background-size:24px 24px}
+#animasi.nyala{opacity:1}
+#animasi svg{width:170px;overflow:visible;fill:none;stroke:#e8467c;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transform:rotate(-6deg)}
+#hatiCoret{fill:#ff9fc0;fill-opacity:0}
+#animasi svg.pop{animation:pop .6s cubic-bezier(.34,1.56,.64,1),detak .7s .6s 2 ease-in-out}
+@keyframes pop{from{scale:.5}to{scale:1}}
+@keyframes detak{50%{scale:1.18}}
+#yeay{font:700 3.4rem Caveat,cursive;color:#e8467c;margin-top:14px;opacity:0;transform:rotate(-4deg) scale(.5);transition:opacity .3s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+#yeay.muncul{opacity:1;transform:rotate(-4deg) scale(1)}
+.konfeti{position:absolute;left:50%;top:42%;pointer-events:none;font-style:normal;line-height:1}
+
+/* game */
+#papan{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}
+.k{position:relative;aspect-ratio:4/5;padding:0;border:0;background:none;perspective:500px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dalam{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,.2,.2,1)}
+.k.buka .dalam{transform:rotateY(180deg)}
+.depan,.belakang{position:absolute;inset:0;display:grid;place-items:center;border:3px solid #fff;border-radius:12px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.depan{background:#f48fb1;color:#fff;font-size:1.6rem;box-shadow:0 4px 0 #d85c85}
+.belakang{background:#fff;font-size:2rem;transform:rotateY(180deg);box-shadow:0 4px 0 #f3b6ca}
+.k.cocok{animation:lompat .5s}
+@keyframes lompat{40%{transform:translateY(-10px) scale(1.06)}}
+#papan.goyang .k{animation:getar .35s infinite}
+@keyframes getar{25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.percik{position:fixed;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:8}
+
+/* kenangan */
+.empat{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+figure{position:relative;background:#fff;padding:8px 8px 12px;box-shadow:2px 4px 10px #b3516f33;transform:rotate(-2.5deg);opacity:0;scale:.6;transition:opacity .6s,scale .6s}
+figure.show{opacity:1;scale:1}
+figure:nth-child(even){transform:rotate(2deg);margin-top:18px}
+.foto{aspect-ratio:3/4;background:#ffd0e0;display:grid;place-items:center;font-size:.9rem;position:relative;overflow:hidden}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+figcaption{font:600 1.15rem/1.15 Caveat,cursive;margin-top:8px;min-height:2.4em}
+.comel{font:700 1.2rem Gaegu,cursive;color:#fff;background:#ff6b9d;border:4px solid #fff;border-radius:50px;padding:16px 28px;margin-top:42px;position:relative;box-shadow:0 7px 0 #d93d72;cursor:pointer}
+.comel::before,.comel::after{content:'';position:absolute;top:-16px;border:13px solid transparent;border-bottom:20px solid #ff6b9d;border-top:0}
+.comel::before{left:30px;transform:rotate(-15deg)}
+.comel::after{right:30px;transform:rotate(15deg)}
+
+/* amplop dan penutup */
+#hal3{position:relative;z-index:2}
+#langit{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#bintangLayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+.jatuh{position:absolute;width:110px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#fff);transform:rotate(35deg);box-shadow:0 0 8px #fff;animation:meluncur 1.2s linear forwards}
+@keyframes meluncur{from{opacity:1;translate:0 0}to{opacity:0;translate:300px 215px}}
+.petunjuk{font:700 1.8rem Caveat,cursive;color:#ffc2da;margin-top:70px}
+.petunjuk span{display:block;animation:loncat 1s infinite}
+@keyframes loncat{50%{transform:translateY(8px)}}
+#amplop{position:relative;width:260px;height:170px;margin:40px auto;background:#ffb3cd;border-radius:6px;cursor:pointer;box-shadow:0 8px 0 #e07aa0;
+ animation:sway 1.4s ease-in-out infinite;transition:opacity .6s,translate .6s,scale .6s;perspective:600px}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+#amplop::before,#amplop::after{content:'';position:absolute;top:0;width:0;border-top:85px solid transparent;border-bottom:85px solid transparent}
+#amplop::before{left:0;border-left:130px solid #ff9fc0}
+#amplop::after{right:0;border-right:130px solid #ff9fc0}
+.tutup{position:absolute;top:0;left:0;width:0;z-index:2;border-left:130px solid transparent;border-right:130px solid transparent;border-top:100px solid #ff7fab;transform-origin:top;transition:transform .8s}
+.segel{position:absolute;top:70px;left:50%;margin-left:-18px;font-size:2.2rem;z-index:3;transition:opacity .3s}
+.stiker{position:absolute;font-size:1.9rem;z-index:4}
+#amplop.buka{animation:none}
+#amplop.buka .tutup{transform:rotateX(180deg)}
+#amplop.buka .segel{opacity:0}
+#amplop.pergi{opacity:0;translate:0 40px;scale:.8}
+#judul{font:700 4.4rem/1 Caveat,cursive;color:#fff;text-shadow:0 2px 10px #0007;transform:rotate(-3deg);margin:30px 0 30px}
+#hal3{max-width:560px;padding:16px 12px 60px}
+.kertas{position:relative;margin:0 0 50px;padding:2.3rem 20px 1.6rem 46px;text-align:left;color:#3a3550;transform:rotate(-1deg);
+ background:#fffdf6 repeating-linear-gradient(transparent 0 calc(2.3rem - 1px),#cfdcee calc(2.3rem - 1px) 2.3rem);
+ box-shadow:1px 2px 3px #0005,0 14px 30px #0008}
+.kertas::before{content:'';position:absolute;top:0;bottom:0;left:34px;width:2px;background:#f2a2ab}
+.kertas::after{content:'';position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:#f7a8c0b3;transform:rotate(3deg)}
+.kertas p{font:600 1.7rem/2.3rem Caveat,cursive;margin:0 0 2.3rem}
+.coret{display:block;margin:-.6rem 0 .3rem auto;transform:rotate(8deg)}
+</style>
+</head>
+<body>
+
+<!-- HALAMAN 1 -->
+<section class="hal aktif" id="hal1">
+  <h1>happy new year, bubb</h1>
+  <div class="kartu">eh, udah dua tahun aja ga kerasa yaa. makasih ya udah betah sama aku, udah dengerin ceritaku yang muter-muter, dan masih di sini.</div>
+  <button id="jari" aria-label="Tahan untuk lanjut">
+    <svg viewBox="0 0 64 64"><path d="M12 22C22 4 46 6 54 24M9 39c-2-30 46-32 46 0v7M18 52c-4-8-3-12-2-18 4-18 34-16 32 4 0 8-9 8-9 0 0-9-15-9-14 2 0 8 3 15 10 20M25 58c-6-8-9-18-7-24M32 36c0 10 6 17 15 17"/></svg>
+  </button>
+  <p><small>tahan sidik jarinya, jangan dilepas dulu</small></p>
+</section>
+<div id="animasi"><svg viewBox="0 0 100 90"><path id="hatiCoret" d="M50 80C14 55 9 22 32 14C43 10 50 20 51 27C54 16 66 8 78 15C98 27 82 58 50 80"/></svg><p id="yeay">yeay!</p></div>
+
+<!-- GAME BALIK KARTU -->
+<section class="hal" id="halGame">
+  <h2>sebentar, bubb</h2>
+  <p>sebelum lanjut, temuin dulu semua pasangannya ya. kayak aku yang akhirnya nemuin kamu hihi &lt;3</p>
+  <div id="papan"></div>
+  <p id="skor">0 dari 10 pasang ketemu</p>
+</section>
+
+<!-- KENANGAN (tulisan di class "t" akan muncul seperti diketik) -->
+<section class="hal" id="hal2">
+  <h2 class="t" id="k1">Kenangan kita</h2>
+  <div class="kartu t" id="k2" hidden>kita tuh ya, bisa ketawa, ngambek, terus baikan di hari yang sama. anehnya aku kangen semuanya.</div>
+  <p class="t" id="k3" hidden>scroll pelan-pelan ya</p>
+
+  <!-- Ganti foto1.jpg s/d foto5.jpg dan tulisannya -->
+  <div class="empat" id="empat" hidden>
+    <figure><div class="foto">foto1.jpg<img src="foto1.jpg" alt="" onerror="this.remove()"></div><figcaption class="t">jalan pertama. aku deg-degan</figcaption></figure>
+    <figure><div class="foto">foto2.jpg<img src="foto2.jpg" alt="" onerror="this.remove()"></div><figcaption class="t">senyum ini. yang buat aku kangen</figcaption></figure>
+    <figure><div class="foto">foto3.jpg<img src="foto3.jpg" alt="" onerror="this.remove()"></div><figcaption class="t">hari paling random tapi seru</figcaption></figure>
+    <figure><div class="foto">foto4.jpg<img src="foto4.jpg" alt="" onerror="this.remove()"></div><figcaption class="t">kangen masa ini</figcaption></figure>
+  </div>
+
+  <h2 class="t" id="j2" hidden>Foto paling mengenang selama ini</h2>
+  <figure id="besar" hidden><div class="foto">foto5.jpg<img src="foto5.jpg" alt="" onerror="this.remove()"></div><figcaption class="t">kalau boleh ngulang satu hari, aku pilih yang ini.</figcaption></figure>
+
+  <button class="comel" id="lanjut" hidden>masih ada satu lagi, pencet</button>
+</section>
+
+<!-- AMPLOP + UCAPAN -->
+<canvas id="langit" hidden></canvas>
+<div id="bintangLayer"></div>
+<section class="hal" id="hal3">
+  <p class="petunjuk" id="petunjuk"><span>ketuk amplopnya ya</span><span>↓</span></p>
+  <div id="amplop">
+    <div class="tutup"></div>
+    <div class="segel">💗</div>
+    <span class="stiker" style="top:-16px;left:-12px">🎀</span>
+    <span class="stiker" style="top:-14px;right:-12px">🌸</span>
+    <span class="stiker" style="bottom:-14px;left:-10px">🍓</span>
+    <span class="stiker" style="bottom:-16px;right:-12px">🐰</span>
+    <span class="stiker" style="bottom:-26px;left:50%;margin-left:-14px">✨</span>
+  </div>
+  <div id="surat" hidden>
+    <h1 class="t" id="judul">Happy New Year</h1>
+    <div class="kertas" id="kertas" hidden>
+      <p class="t">Makasih yaa sudah mau bersamaku sampai detik ini.</p>
+      <p class="t">Aku nggak bisa janji tahun depan selalu mudah, tapi aku mau terus belajar jadi orang yang bikin kamu seneng dan disayang.</p>
+      <p class="t">Di tahun 2027 yang baru ini, aku masih mau cerita yang sama dengan orang yang sama juga, aku dan kamu. Lopyuuuuu 💗</p>
+      <svg class="coret" viewBox="0 0 60 56" width="52" height="48" fill="none" stroke="#e8467c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M30 51C-3 30 6 3 29 17C51 1 63 29 31 50"/></svg>
+    </div>
+  </div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const tidur = ms => new Promise(r => setTimeout(r, ms));
+const lihat = el => el.scrollIntoView({behavior: 'smooth', block: 'center'});
+
+// simpan tulisan asli lalu kosongkan, nanti diketik
+document.querySelectorAll('.t').forEach(e => { e.dataset.t = e.textContent.trim(); e.textContent = ''; });
+async function ketik(el, cepat = 40) {
+  el.hidden = false;
+  el.classList.add('mengetik');
+  el.textContent = '';
+  for (const h of el.dataset.t) { el.textContent += h; await tidur(cepat); }
+  el.classList.remove('mengetik');
+}
+
+function pindah(n) {
+  document.querySelectorAll('.hal').forEach(h => h.classList.remove('aktif'));
+  $('hal' + n).classList.add('aktif');
+  document.body.classList.toggle('gelap', n === 3);
+  window.scrollTo(0, 0);
+  if (n === 2) kenangan();
+  if (n === 'Game') intipKartu();
+}
+
+/* ---------- hiasan coretan ---------- */
+(function () {
+  const bentuk = {
+    hati: 'M20 33C-6 17 8 0 20 12C31-1 47 16 20 33',
+    bunga: 'M20 16C12-2 30-2 22 16C40 8 40 28 23 22C32 40 10 40 18 23C0 30 1 9 20 16',
+    bintang: 'M20 4L24 16L37 17L26 24L31 36L20 28L9 35L13 23L4 16L17 16Z',
+    pita: 'M20 20C2 4 1 34 20 21C39 4 40 35 21 21L12 37M21 21L30 36'
+  };
+  const nama = Object.keys(bentuk), lapis = document.createElement('div');
+  lapis.className = 'hias';
+  for (let i = 0; i < 10; i++) {
+    const s = document.createElement('span');
+    s.innerHTML = `<svg width="1.6em" height="1.6em" viewBox="0 0 40 40" fill="none" stroke="#e8628f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${bentuk[nama[i % 4]]}"/></svg>`;
+    s.style.left = (i % 2 ? 84 + Math.random() * 9 : 1 + Math.random() * 9) + '%';
+    s.style.top = (i * 9.4 + 2) + '%';
+    s.style.fontSize = (1.1 + Math.random() * 1.2) + 'rem';
+    s.style.animationDelay = -Math.random() * 4 + 's';
+    lapis.appendChild(s);
+  }
+  document.body.prepend(lapis);
+})();
+
+/* ---------- 1. tombol sidik jari (tahan 2 detik) ---------- */
+const jari = $('jari');
+let mulai = 0, raf = 0, selesai = false;
+function isi() {
+  const p = Math.min((performance.now() - mulai) / 2000, 1);
+  jari.style.setProperty('--p', p * 100 + '%');
+  if (p < 1) raf = requestAnimationFrame(isi); else buka();
+}
+function tahan() { if (selesai) return; cancelAnimationFrame(raf); mulai = performance.now(); isi(); }
+function lepas() { if (selesai) return; cancelAnimationFrame(raf); jari.style.setProperty('--p', '0%'); }
+jari.addEventListener('pointerdown', tahan);
+['pointerup', 'pointerleave', 'pointercancel'].forEach(e => jari.addEventListener(e, lepas));
+jari.addEventListener('contextmenu', e => e.preventDefault());
+
+function konfeti(n) {
+  const a = $('animasi'), warna = ['#ff8fb5', '#ffc2da', '#ffffff', '#f7c948', '#8fd3ff', '#c7a4ff'];
+  for (let i = 0; i < n; i++) {
+    const e = document.createElement('i');
+    e.className = 'konfeti';
+    const jenis = i % 3;
+    if (jenis === 0) { e.textContent = '♥'; e.style.color = warna[i % 6]; e.style.fontSize = (14 + Math.random() * 14) + 'px'; }
+    else {
+      e.style.width = (7 + Math.random() * 6) + 'px';
+      e.style.height = (jenis === 1 ? 14 : 7) + 'px';
+      e.style.background = warna[(i * 5) % 6];
+      e.style.borderRadius = jenis === 2 ? '50%' : '2px';
+    }
+    a.appendChild(e);
+    const s = Math.random() * 6.283, d = 110 + Math.random() * 190;
+    const dx = Math.cos(s) * d, dy = Math.sin(s) * d - 60, r = (Math.random() - .5) * 900;
+    e.animate([
+      {transform: 'translate(0,0) rotate(0deg)', opacity: 1},
+      {transform: `translate(${dx}px,${dy}px) rotate(${r / 2}deg)`, opacity: 1, offset: .55},
+      {transform: `translate(${dx * 1.1}px,${dy + 220}px) rotate(${r}deg)`, opacity: 0}
+    ], {duration: 1700 + Math.random() * 500, easing: 'ease-out', fill: 'forwards'}).onfinish = () => e.remove();
+  }
+}
+async function buka() {
+  selesai = true;
+  const a = $('animasi'), g = $('hatiCoret'), svg = g.parentNode, len = g.getTotalLength();
+  g.style.strokeDasharray = len;
+  g.style.strokeDashoffset = len;
+  a.classList.add('nyala');
+  await tidur(500);
+  g.style.transition = 'stroke-dashoffset 1.1s ease-in-out, fill-opacity .35s';
+  g.style.strokeDashoffset = 0;
+  await tidur(1200);
+  g.style.fillOpacity = 1;
+  svg.classList.add('pop');
+  konfeti(45);
+  await tidur(300);
+  $('yeay').classList.add('muncul');
+  await tidur(600);
+  konfeti(40);
+  await tidur(1500);
+  pindah('Game');
+  a.classList.remove('nyala');
+}
+
+/* ---------- 2. game balik kartu ---------- */
+(function () {
+  const papan = $('papan');
+  const ikon = ['💗', '💌', '🌹', '💍', '🧸', '🍫', '🎀', '💐', '🌙', '💑'];
+  const acak = [...ikon, ...ikon];
+  for (let i = acak.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [acak[i], acak[j]] = [acak[j], acak[i]];
+  }
+  let pertama = null, kunci = false, ketemu = 0;
+
+  acak.forEach(gambar => {
+    const k = document.createElement('button');
+    k.className = 'k';
+    k.dataset.g = gambar;
+    k.innerHTML = `<span class="dalam"><span class="depan">♡</span><span class="belakang">${gambar}</span></span>`;
+    k.onclick = () => {
+      if (kunci || k.classList.contains('buka')) return;
+      k.classList.add('buka');
+      if (!pertama) { pertama = k; return; }
+      if (pertama.dataset.g === gambar) {
+        const p = pertama;
+        pertama = null;
+        setTimeout(() => { p.classList.add('cocok'); k.classList.add('cocok'); }, 500);
+        $('skor').textContent = ++ketemu + ' dari 10 pasang ketemu';
+        if (ketemu === ikon.length) menang();
+      } else {
+        kunci = true;
+        setTimeout(() => {
+          pertama.classList.remove('buka'); k.classList.remove('buka');
+          pertama = null; kunci = false;
+        }, 1200);
+      }
+    };
+    papan.appendChild(k);
+  });
+
+  // kartu dibuka dulu 2 detik supaya bisa dihafal
+  window.intipKartu = async () => {
+    const semua = [...papan.children];
+    kunci = true;
+    $('skor').textContent = 'perhatiin dulu ya, bentar doang';
+    await tidur(900);
+    semua.forEach((k, i) => { k.firstChild.style.transitionDelay = i * 60 + 'ms'; k.classList.add('buka'); });
+    await tidur(1800 + 2000);                       // tunggu terbuka semua + 2 detik untuk dilihat
+    semua.forEach((k, i) => { k.firstChild.style.transitionDelay = i * 40 + 'ms'; k.classList.remove('buka'); });
+    await tidur(1500);
+    semua.forEach(k => { k.firstChild.style.transitionDelay = ''; });
+    $('skor').textContent = '0 dari 10 pasang ketemu';
+    kunci = false;
+  };
+
+  function percikan(x, y) {
+    for (let i = 0; i < 30; i++) {
+      const p = document.createElement('i');
+      p.className = 'percik';
+      p.style.cssText = `left:${x}px;top:${y}px;background:hsl(${320 + Math.random() * 60},95%,62%)`;
+      document.body.appendChild(p);
+      const s = Math.random() * 6.28, r = 40 + Math.random() * 80;
+      p.animate([{}, {transform: `translate(${Math.cos(s) * r}px,${Math.sin(s) * r + 40}px)`, opacity: 0}],
+        {duration: 1100, easing: 'ease-out', fill: 'forwards'}).onfinish = () => p.remove();
+    }
+  }
+
+  function menang() {
+    $('skor').textContent = 'yeay, ketemu semua!';
+    setTimeout(() => {
+      papan.classList.add('goyang');
+      [[.25, .3], [.75, .45], [.5, .65]].forEach(([a, b], i) =>
+        setTimeout(() => percikan(innerWidth * a, innerHeight * b), i * 500));
+    }, 400);
+    setTimeout(() => pindah(2), 3400);
+  }
+})();
+
+/* ---------- 3. kenangan (diketik, foto muncul satu-satu) ---------- */
+let sudahKenangan = false;
+async function kenangan() {
+  if (sudahKenangan) return;
+  sudahKenangan = true;
+  await tidur(600);
+  await ketik($('k1'), 70);
+  await tidur(300);
+  $('k2').hidden = false; await ketik($('k2'), 35);
+  await tidur(300);
+  await ketik($('k3'), 50);
+  await tidur(500);
+  $('empat').hidden = false;
+  await tidur(60);
+  for (const f of document.querySelectorAll('#empat figure')) {
+    f.classList.add('show'); lihat(f);
+    await tidur(700);
+    await ketik(f.querySelector('figcaption'), 35);
+    await tidur(400);
+  }
+  await ketik($('j2'), 50); lihat($('j2'));
+  await tidur(300);
+  $('besar').hidden = false;
+  await tidur(60);
+  $('besar').classList.add('show'); lihat($('besar'));
+  await tidur(700);
+  await ketik($('besar').querySelector('figcaption'), 35);
+  await tidur(500);
+  $('lanjut').hidden = false; lihat($('lanjut'));
+}
+$('lanjut').onclick = () => pindah(3);
+
+/* ---------- 4. amplop, ucapan, kembang api, bintang jatuh ---------- */
+const c = $('langit'), x = c.getContext('2d');
+let titik = [], hitung = 0;
+function ukuran() { c.width = innerWidth; c.height = innerHeight; }
+function ledak() {
+  if (++hitung % 3 === 0) {                      // sesekali berbentuk hati
+    const px = c.width * (.2 + Math.random() * .6), py = c.height * (.15 + Math.random() * .4);
+    for (let i = 0; i < 70; i++) {
+      const t = i / 70 * 6.283;
+      const hx = 16 * Math.sin(t) ** 3;
+      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+      titik.push({x: px, y: py, dx: hx * .16, dy: hy * .16 - .8, umur: 1, warna: '#ff6fa8'});
+    }
+    return;
+  }
+  const px = Math.random() * c.width, py = Math.random() * c.height * .6 + 40;
+  const warna = `hsl(${Math.random() * 360},100%,70%)`;
+  for (let i = 0; i < 90; i++) {
+    const s = Math.random() * 6.28, v = Math.random() * 4 + .5;
+    titik.push({x: px, y: py, dx: Math.cos(s) * v, dy: Math.sin(s) * v, umur: 1, warna});
+  }
+}
+function gambar() {
+  x.globalAlpha = 1; x.fillStyle = 'rgba(18,6,31,.22)'; x.fillRect(0, 0, c.width, c.height);
+  titik = titik.filter(t => t.umur > 0);
+  for (const t of titik) {
+    t.x += t.dx; t.y += t.dy; t.dy += .03; t.umur -= .012;
+    x.globalAlpha = Math.max(t.umur, 0); x.fillStyle = t.warna; x.fillRect(t.x, t.y, 3, 3);
+  }
+  requestAnimationFrame(gambar);
+}
+function mulaiApi() {
+  c.hidden = false; ukuran(); addEventListener('resize', ukuran);
+  ledak(); ledak(); ledak();
+  setInterval(() => { if (!document.hidden) { ledak(); if (Math.random() < .7) ledak(); } }, 380);
+  gambar();
+}
+function bintangJatuh() {
+  const b = document.createElement('div');
+  b.className = 'jatuh';
+  b.style.left = Math.random() * 70 + '%';
+  b.style.top = Math.random() * 40 + '%';
+  $('bintangLayer').appendChild(b);
+  setTimeout(() => b.remove(), 1300);
+}
+function mulaiBintang() {
+  bintangJatuh();
+  setInterval(() => { if (!document.hidden) bintangJatuh(); }, 1100);
+}
+
+let sudahAmplop = false;
+$('amplop').onclick = async () => {
+  if (sudahAmplop) return;
+  sudahAmplop = true;
+  const a = $('amplop');
+  $('petunjuk').hidden = true;
+  a.classList.add('buka');
+  await tidur(1000);
+  a.classList.add('pergi');
+  await tidur(700);
+  a.hidden = true;
+  mulaiApi();
+  $('surat').hidden = false;
+  await ketik($('judul'), 90);
+  await tidur(400);
+  $('kertas').hidden = false;
+  for (const p of document.querySelectorAll('#kertas p')) {
+    await ketik(p, 35);
+    lihat(p);
+    await tidur(400);
+  }
+  mulaiBintang();
+};
+</script>
+</body>
+</html>
